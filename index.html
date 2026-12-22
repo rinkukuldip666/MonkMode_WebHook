@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LuMixa — VIP ONLY</title>
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
+body{background:#000;color:#fff}
+nav{display:flex;justify-content:space-between;align-items:center;padding:20px 5%}
+.logo{font-size:24px;font-weight:900;letter-spacing:3px} .logo span{color:#d4af37}
+.vip-badge{border:1px solid #d4af37;color:#d4af37;padding:5px 12px;border-radius:100px;font-size:11px;letter-spacing:2px}
+.hero{text-align:center;padding:80px 20px 50px}
+.hero h1{font-size:52px;line-height:1.1;font-weight:900}
+.hero h1 span{background:linear-gradient(90deg,#d4af37,#fff2a8,#d4af37);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{color:#aaa;margin:20px auto;max-width:550px;font-size:17px;line-height:1.6}
+.btn{background:#d4af37;color:#000;padding:16px 34px;border:none;border-radius:100px;font-weight:800;font-size:16px;cursor:pointer}
+.btn2{background:transparent;color:#fff;padding:16px 34px;border:1px solid #333;border-radius:100px;font-weight:700;font-size:16px;cursor:pointer;margin-left:10px}
+.features{display:flex;gap:20px;justify-content:center;padding:40px 5%;flex-wrap:wrap}
+.card{background:#0d0d0d;border:1px solid #222;border-radius:20px;padding:30px;width:300px;text-align:left}
+.card h3{margin-bottom:10px;font-size:19px} .card p{color:#888;font-size:14px;line-height:1.6}
+.pricing{text-align:center;padding:60px 20px;background:#050505}
+.price-box{background:linear-gradient(180deg,#14100a,#0a0a0a);border:1px solid #d4af37;border-radius:24px;max-width:420px;margin:30px auto;padding:40px}
+footer{text-align:center;padding:30px;color:#555;font-size:13px}
+@media(max-width:600px){.hero h1{font-size:36px}}
+body:not(.in) .pricing,body:not(.in) .hero .btn:not(#gate),body:not(.in) .hero .btn2{display:none}
+body.in #gate{display:none}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">LU<span>MIXA</span></div>
+<div><span id="status" style="font-size:12px;color:#aaa;margin-right:8px"></span><button class="vip-badge" id="auth" style="background:none;cursor:pointer">LOGIN</button></div>
+</nav>
+
+<div class="hero">
+<p style="color:#d4af37;letter-spacing:3px;font-size:12px;font-weight:700;">★ PRIVATE ACCESS ★</p>
+<h1>Not For Everyone.<br><span>Only For VIPs.</span></h1>
+<p>LuMixa is not a normal app. This is a private club. Normal users stay outside. VIPs go inside.</p>
+<button class="btn" id="gate">Login with Google</button>
+<button class="btn" onclick="buyPro()">Become VIP — ₹1</button>
+<button class="btn2" onclick="buyPro()">Enter VIP Zone →</button>
+<p style="font-size:13px;margin-top:15px;color:#666;">● Limited VIP Seats ● Secure Payment via Razorpay</p>
+</div>
+
+<div class="features">
+<div class="card"><h3>👑 VIP Status</h3><p>Your profile will show VIP badge. Everyone will know you are not a normal user.</p></div>
+<div class="card"><h3>🔥 VIP Access Only</h3><p>VIP-only features, VIP-only area. Normal users can't even see it.</p></div>
+<div class="card"><h3>⚡ Priority Everything</h3><p>VIPs get first. VIPs get fast. No waiting, no line.</p></div>
+</div>
+
+<div class="pricing">
+<h2 style="font-size:32px;">VIP Membership</h2>
+<p style="color:#888;margin-top:10px;">One entry. Full VIP power.</p>
+<div class="price-box">
+<p style="color:#d4af37;font-weight:800;letter-spacing:2px;">LUMIXA VIP</p>
+<h2 style="font-size:44px;margin:10px 0;">₹1 <span style="font-size:15px;color:#888;">/ 30 Days</span></h2>
+<p style="color:#aaa;line-height:2;">✓ VIP Badge On Profile<br>✓ VIP-Only Access<br>✓ 30 Days VIP Power<br>✓ Priority Support</p>
+<br>
+<button class="btn" style="width:100%;" onclick="buyPro()">Unlock VIP — Pay ₹1</button>
+<p style="font-size:12px;margin-top:12px;color:#666;">Secure Payment • Instant VIP Activation</p>
+</div>
+<p style="color:#777;font-size:13px;">Warning: If you are not VIP, you will miss everything inside.</p>
+</div>
+
+<footer>© 2026 LuMixa. VIP ONLY. All rights reserved.</footer>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+const app = initializeApp({
+  apiKey: "AIzaSyAZnjMkk62031-Zm-sAFoX5-5tjQsvZ4bE",
+  authDomain: "monk-mode-4fcc8.firebaseapp.com",
+  projectId: "monk-mode-4fcc8",
+  storageBucket: "monk-mode-4fcc8.firebasestorage.app",
+  messagingSenderId: "840347603053",
+  appId: "1:840347603053:web:1354fbff6947b2f5066f64"
+});
+const auth = getAuth(app), db = getFirestore(app);
+const $ = id => document.getElementById(id);
+const login = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(e => alert("Login fail: " + e.code));
+let stop;
+
+$("gate").onclick = login;
+$("auth").onclick = () => auth.currentUser ? signOut(auth) : login();
+onAuthStateChanged(auth, user => {
+  if (stop) stop();
+  document.body.classList.toggle("in", !!user);
+  $("auth").textContent = user ? "LOGOUT" : "LOGIN";
+  $("status").textContent = "";
+  if (!user) return;
+  stop = onSnapshot(doc(db, "users", user.uid), snap => {
+    const until = snap.data()?.proExpiryTimestamp || 0;
+    $("status").textContent = until > Date.now() ? "👑 PRO ON till " + new Date(until).toLocaleDateString("en-IN") : "";
+  }, e => console.error(e));
+});
+
+window.buyPro = async () => {
+  if (!auth.currentUser) return login();
+  try {
+    const res = await fetch("/api/create-order", {
+      method: "POST",
+      headers: { Authorization: "Bearer " + await auth.currentUser.getIdToken() }
+    });
+    const o = await res.json();
+    if (!res.ok) throw new Error(o.error);
+    new Razorpay({
+      key: o.key, order_id: o.orderId, amount: o.amount, currency: "INR",
+      name: "LuMixa VIP", description: "30 Days VIP",
+      prefill: { email: auth.currentUser.email },
+      theme: { color: "#d4af37" },
+      handler: () => alert("Payment ho gayi. VIP kuch seconds mein activate hoga.")
+    }).open();
+  } catch (e) { alert("Error: " + e.message); }
+};
+</script>
+</body>
+</html>
